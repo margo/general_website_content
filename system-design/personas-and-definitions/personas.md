@@ -10,13 +10,13 @@ Throughout this documentation, the following personas are used to represent inte
 
 These categories group common personas together under a shared goal or role. These categories will be used in other documentation to provide grouping and clarity where appropriate.
 
-### End Users <!-- Categories -->
+### End Users
 
 - Evaluates the best-in-class products offered by the suppliers
 - Consumes products provided by the suppliers
 - Assembles multiple vendor's products into a productive automation system
 
-### Suppliers <!-- Categories -->
+### Suppliers
 
 - Contribute knowledge and expertise to the specification sections relevant to their business.
 - Builds products compliant with the Margo specification.
@@ -26,7 +26,7 @@ These categories group common personas together under a shared goal or role. The
 
 These persona definitions represent individual entities with specified use cases and requirements, aligned with the other personas in their category.
 
-### End Users <!-- Persona Definitions -->
+### End Users
 
 End users consume products and technologies that adopt the specification to deliver desired business outcomes.
 
@@ -46,7 +46,7 @@ Optional persona, external to the organization of the other end user personas, b
 
 Provides "IT-like" services, such as connectivity, backup and restore, automation, security and auditing, within the End User's OT environment.
 
-### Suppliers <!-- Persona Definitions -->
+### Suppliers
 
 Suppliers provides hardware or software that's evaluated and deployed by the end users
 

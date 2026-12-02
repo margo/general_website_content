@@ -13,7 +13,7 @@ This document provides the requirements and guidelines for people to follow when
 - Deployment technology specifications MUST define the deployment technology key associated with the specification. See the [Profile Characteristics](#profile-characteristics) section below.
 - Deployment technology specifications MUST follow Margo's [Version Management Strategy](../specification/specification-version-management) for versioning, repository branching, and releases. Deployment technology specifications are versioned independently from Margo's core specification.
 - Deployment technology specification MUST package deployed workload artifacts, referenced by the Application Description's `deploymentProfiles[].component[].properties.repository`, as OCI blobs and MUST define how those artifact OCI blobs are created.
-- Deployment technology specification MUST define how workload targets are expected to deploy the workloads and highlight any special constraints needing to be followed by either the application or workload target suppliers.
+- Deployment technology specification MUST define how Workload Targets are expected to deploy the workloads and highlight any special constraints needing to be followed by either the application or Workload Target suppliers.
 - Deployment technology specification MUST rely only on the APIs defined in the Margo core specification and MUST NOT introduce any new APIs or attempt to modify existing APIs.
 - Deployment technology specifications MUST rely only on workload fleet manager suppliers implementing logic defined in the Margo core specification only and MUST NOT require workload fleet manager suppliers to implement logic specific to the deployment technology specification.
 - Deployment technology specifications MUST NOT rely on workload fleet manager suppliers understanding characteristic schemas defined as part of the specification.
@@ -65,7 +65,7 @@ The workload fleet manager MUST NOT be required to do any conversions between wh
 
 #### Deployment characteristics
 
-Each deployment characteristic (e.g., `margo.org/deployment/helm`) describes what is required for an application to be matched with suitable workload targets using the required properties. Each deployment characteristic can define what properties make sense for that specific deployment technology. Deployment characteristics are not expected to be common between deployment technology specifications.
+Each deployment characteristic (e.g., `margo.org/deployment/helm`) describes what is required for an application to be matched with suitable Workload Targets using the required properties. Each deployment characteristic can define what properties make sense for that specific deployment technology. Deployment characteristics are not expected to be common between deployment technology specifications.
 
 ## Vendor-Specific Deployment Technology Specifications
 

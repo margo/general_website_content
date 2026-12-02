@@ -16,12 +16,12 @@ MIAF has four elements that work together:
 
 - a [Trust Domain](../../personas-and-definitions/technical-lexicon.md#trust-domain) as the security boundary within which everything else operates;
 - the [Margo Identity Service (MIS)](../../personas-and-definitions/technical-lexicon.md#margo-identity-service), the role that issues identities and publishes the domain's trust material; a certificate authority, a SPIFFE service such as SPIRE, or an operator's own provisioning workflow can all fill it;
-- the **Margo components** (WFMs, device clients, and infrastructure services) that hold the identities, each acting as a holder when it authenticates and as a verifier when it checks a peer; and
+- the **Margo components** (WFMs, WFM Clients, and infrastructure services) that hold the identities, each acting as a holder when it authenticates and as a verifier when it checks a peer; and
 - the [Trust Bundle](../../personas-and-definitions/technical-lexicon.md#trust-bundle), the published trust material a verifier validates a peer's identity against.
 
 An identity is named by a [SPIFFE ID](../../personas-and-definitions/technical-lexicon.md#spiffe-id) and carried by an [X.509-SVID](../../personas-and-definitions/technical-lexicon.md#svid). Components authenticate to each other with mutual TLS, each presenting its SVID and validating the peer's against the Trust Bundle. Authorization then happens locally: each component decides what a verified identity is allowed to do. There is no central authorization server in the path.
 
-These identities are the only names that carry trust. Operational labels such as the [Target Name](../../personas-and-definitions/technical-lexicon.md#target-name) given to a Compute Target exist to help people recognize what they are deploying to, and are never used to authenticate a component or grant it access.
+These identities are the only names that carry trust. Operational identifiers such as the [Workload Target ID](../../personas-and-definitions/technical-lexicon.md#workload-target-id) used to address a Workload Target exist to direct workloads, and are never used to authenticate a component or grant it access.
 
 ```mermaid
 flowchart LR
@@ -66,5 +66,5 @@ The same foundation also reaches new kinds of participant. Giving a workload a v
 ## Where to go next
 
 - The normative rules are in the [Margo Identity and Authorization Framework](../../specification/identity/identity-framework.md).
-- How WFMs and device clients are named and recognized is in the [WFM Identity Profile](../../specification/identity/wfm-identity-profile.md).
-- How a device client establishes trust in practice is described in [WFM Client Onboarding](../workload-fleet-managers/wfm-client-onboarding.md).
+- How WFMs and WFM Clients are named and recognized is in the [WFM Identity Profile](../../specification/identity/wfm-identity-profile.md).
+- How a WFM Client establishes trust in practice is described in [WFM Client Onboarding](../workload-fleet-managers/wfm-client-onboarding.md).

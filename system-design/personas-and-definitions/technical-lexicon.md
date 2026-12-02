@@ -10,26 +10,27 @@ Below are concepts and terms utilized throughout the Margo Specification along w
 
 Interoperability is an overloaded term that has different meanings depending on the context. For Margo, interoperability is about achieving the following:
 
-- Defining a common approach for packaging [Components](#component) so they can be deployed as [Workloads](#workload) to any compatible Margo-compliant [Edge Compute Devices](#edge-compute-device) via any Margo-compliant [Workload Fleet Manager](#workload-fleet-manager).
-- Defining a common approach for packaging device software and firmware updates so they can be deployed to any Margo-compliant [Edge Compute Devices](#edge-compute-device) via any Margo-compliant [Device Fleet Manager](#device-fleet-manager).
-- Defining a common API to enable communication between any Margo-compliant [Edge Compute Devices](#edge-compute-device) and any Margo-compliant [fleet management](#fleet-management) software.
-- Defining a common approach for collecting and transmitting diagnostics and observability data from a Margo-compliant [Edge Compute Device](#edge-compute-device)
+- Defining a common approach for packaging [Components](#component) so they can be deployed as [Workloads](#workload) to any compatible Margo-compliant [Workload Target](#workload-target) via any Margo-compliant [Workload Fleet Manager](#workload-fleet-manager).
+- Defining a common API to enable communication between any Margo-compliant [Workload Target](#workload-target) and any Margo-compliant [fleet management](#fleet-management) software.
+- Defining a common approach for collecting and transmitting diagnostics and observability data from a Margo-compliant [Workload Target](#workload-target)
 
 #### Orchestration
 
-Orchestration is an overloaded term that has different meanings depending on the context. For Margo, orchestration is about the deployment of [Workloads](#workload) and device software updates to Margo-compliant [Edge Compute Devices](#edge-compute-device) via Margo-compliant [fleet management](#fleet-management) software. Margo depends on container orchestration platforms such as Kubernetes, Docker and Podman existing on the [Edge Compute Devices](#edge-compute-device) and is not an attempt to duplicate what these platforms provide.
+Orchestration is an overloaded term that has different meanings depending on the context. For Margo, orchestration is the deployment of [Workloads](#workload) to Margo-compliant [Workload Targets](#workload-target). A [Workload Fleet Manager](#workload-fleet-manager) describes what should run as a deployment specification, and the [Provider services](#provider-model) running on the Workload Target apply that specification to the local container orchestration platform.
+
+Margo depends on container orchestration platforms such as Kubernetes, Docker and Podman already existing on the Workload Target and is not an attempt to duplicate what these platforms provide.
 
 #### Fleet Management
 
-Fleet Management represents a concept or pattern that enables users to manage one to many set of [workloads](#workload) and devices the customer owns. Many strategies exist within fleet management such as canary deployments, rolling deployments, and many others. Below are two fleet management concepts that have been adopted by Margo.
+Fleet Management represents a concept or pattern that enables users to manage one to many set of [workloads](#workload) the customer owns. Many strategies exist within fleet management such as canary deployments, rolling deployments, and many others. Below are two fleet management concepts that have been adopted by Margo.
 
 ##### State Seeking
 
-The state seeking methodology, adopted via Margo, is enabled first by the [Workload Fleet Manager](#workload-fleet-manager) when it establishes the "Desired state". The [Edge Device](#edge-compute-device) then reconciles it's "Current state" with the "Desired state" provided by the Fleet Manager and reports the status.
+The state seeking methodology, adopted via Margo, is enabled first by the [Workload Fleet Manager](#workload-fleet-manager) when it establishes the "Desired state". The client managing the [Workload Target](#workload-target) then reconciles its "Current state" with the "Desired state" provided by the Fleet Manager and reports the status.
 
 ##### Provider Model
 
-The provider model within Margo describes a service that is able to orchestrate or implement the desired state within the [Edge Device](#edge-compute-device).
+The provider model within Margo describes a service, running alongside the [Workload Fleet Management Client](#workload-fleet-management-client) on the [Workload Target](#workload-target), that takes the deployment specifications from the desired state and applies them to the local container orchestration platform. Each deployment type has its own provider, which is how Margo supports more than one packaging format without the [Workload Fleet Manager](#workload-fleet-manager) needing to understand each one.
 Current providers supported:
 
 - Helm Client
@@ -47,7 +48,7 @@ An Application Package is used to distribute an [application](#application). The
 
 #### Component
 
-A Component is a piece of software tailored to be deployed within a customer's environment on an [Edge Compute Device](#edge-compute-device).
+A Component is a piece of software tailored to be deployed within a customer's environment on a [Workload Target](#workload-target).
 Currently Margo-supported components are:
 
 - Helm Chart
@@ -59,7 +60,17 @@ A Compose Archive is a tarball file containing the Compose file, `compose.yaml`,
 
 #### Workload
 
-A Workload is an instance of a [Component](#component) running within a customer's environment on a [Edge Compute Device](#edge-compute-device).
+A Workload is an instance of a [Component](#component) running within a customer's environment on a [Workload Target](#workload-target).
+
+#### Workload Target
+
+A Workload Target is the logical compute that Margo [Workloads](#workload) are deployed to and run on. It reports the deployment types, runtimes, compute resources, peripherals, and network interfaces it makes available to Margo, and a [Workload Fleet Manager](#workload-fleet-manager) uses that information to decide which workloads it can host.
+
+A Workload Target is a logical concept rather than a physical one. A single [Edge Compute Device](#edge-compute-device) may present one Workload Target, and a [Gateway Service](../concepts/gateways/gateways.md) may present several downstream devices as separate Workload Targets or combine them into one.
+
+#### Workload Target ID
+
+A Workload Target ID (`workloadTargetId`) identifies a [Workload Target](#workload-target) within the scope of the [Workload Fleet Management Client](#workload-fleet-management-client) that reports it. A WFM Client reports a profile for each Workload Target it is responsible for, and the [Workload Fleet Manager](#workload-fleet-manager) uses the same identifier to direct workloads to that Workload Target in the desired state. A Workload Target behind a see-thru [Gateway Service](../concepts/gateways/gateways.md) uses the two-level form `{gatewayId}/{childId}`, where `{gatewayId}` is the gateway's own `workloadTargetId`. A Workload Target ID is an operational identifier, not a security identity, and carries no trust on its own. Authentication and authorization rely on the WFM Client's [SPIFFE ID](#spiffe-id), issued through the [Margo Identity and Authorization Framework](../concepts/identity/identity-and-trust.md).
 
 #### Edge Compute Device
 
@@ -67,11 +78,11 @@ Edge Compute Devices are represented by compute hardware that runs within the cu
 
 #### Workload Fleet Manager
 
-Workload Fleet Manager (WFM) represents a software offering that enables End Users to configure, deploy, and manage edge [Workloads](#workload) as a fleet on their registered [Edge Devices](#edge-compute-device).
+Workload Fleet Manager (WFM) represents a software offering that enables End Users to configure, deploy, and manage edge [Workloads](#workload) as a fleet across their registered [Workload Targets](#workload-target).
 
 ##### Workload Fleet Management Client
 
-The Workload Fleet Management client is a service that runs on the [Edge Compute Device](#edge-compute-device) which communicates with the [Workload Fleet Manager](#workload-fleet-manager) to receive [Components](#component) that will be instantiated as [Workloads](#workload) and configurations to be applied on the [Edge Compute Device](#edge-compute-device).
+The Workload Fleet Management client is a service that runs on the edge compute which communicates with the [Workload Fleet Manager](#workload-fleet-manager) to receive [Components](#component) that will be instantiated as [Workloads](#workload) and configurations to be applied to the [Workload Target](#workload-target) it manages.
 
 #### Device Fleet Manager
 
@@ -87,7 +98,7 @@ The [API of the Application Registry](../specification/applications/application-
 
 #### Application Catalog
 
-An Application Catalog is a visual representation of preselected, install-ready applications, the user of the [WFM](#workload-fleet-manager) can deploy to it's managed [Edge Compute Devices](#edge-compute-device). Application Catalogs and how they function within the WFM are out of scope for Margo.
+An Application Catalog is a visual representation of preselected, install-ready applications, the user of the [WFM](#workload-fleet-manager) can deploy to its managed [Workload Targets](#workload-target). Application Catalogs and how they function within the WFM are out of scope for Margo.
 
 #### Component Registry
 

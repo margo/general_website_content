@@ -1,3 +1,5 @@
+<!-- markdownlint-disable MD001 -->
+
 # Technical Lexicon
 
 Below are concepts and terms utilized throughout the Margo Specification along with their associated description/definition.
@@ -53,7 +55,8 @@ Currently Margo-supported components are:
 - [Compose Archive](#compose-archive)
 
 #### Compose Archive
-A Compose Archive is a tarball file containing the Compose file, `compose.yaml`, which is formatted according the [Compose specification](https://www.compose-spec.io/), and any additional artifacts referenced by the Compose file (e.g., configuration files, environment variable files, etc.). 
+
+A Compose Archive is a tarball file containing the Compose file, `compose.yaml`, which is formatted according the [Compose specification](https://www.compose-spec.io/), and any additional artifacts referenced by the Compose file (e.g., configuration files, environment variable files, etc.).
 
 #### Workload
 
@@ -63,7 +66,7 @@ A Workload is an instance of a [Component](#component) running within a customer
 
 A Compute Target is the logical compute that Margo [Workloads](#workload) are deployed to and run on. It reports the deployment types, runtimes, compute resources, peripherals, and network interfaces it makes available to Margo, and a [Workload Fleet Manager](#workload-fleet-manager) uses that information to decide which workloads it can host.
 
-A Compute Target is a logical concept rather than a physical one. A single [Edge Compute Device](#edge-compute-device) may present one Compute Target, and a [Gateway Service](#gateway-service) may present several downstream devices as separate Compute Targets or combine them into one.
+A Compute Target is a logical concept rather than a physical one. A single [Edge Compute Device](#edge-compute-device) may present one Compute Target, and a [Gateway Service](../concepts/gateways/gateways.md) may present several downstream devices as separate Compute Targets or combine them into one.
 
 #### Target Name
 
@@ -71,11 +74,7 @@ A Target Name is the human assigned name given to a [Compute Target](#compute-ta
 
 #### Edge Compute Device
 
-Edge Compute Devices are represented by compute hardware that runs within the customer's environment to enable the system with Margo Compliant [Workloads](#workload). Edge Compute Devices host the Margo compliant WFM Client, container orchestration platform, and device operating systems. An Edge Compute Device or devices provides the [Compute Target](#compute-target) that workloads are deployed to, either directly or through a [Gateway Service](#gateway-service).
-
-#### Gateway Service
-
-A [Gateway Service](../concepts/gateways/gateways.md) connects devices that do not host a Margo management client of their own, translating between those devices and a [Workload Fleet Manager](#workload-fleet-manager) so they can still provide a [Compute Target](#compute-target). The service may run on a server, within a device, or on hardware dedicated to it, which is commonly called a gateway device.
+Edge Compute Devices are represented by compute hardware that runs within the customer's environment to enable the system with Margo Compliant [Workloads](#workload). Edge Compute Devices host the Margo compliant management agents, container orchestration platform, and device operating systems. Margo Edge Compute Devices are defined by the characteristics they provide within the Margo Architecture.
 
 #### Workload Fleet Manager
 
@@ -87,10 +86,9 @@ The Workload Fleet Management client is a service that runs on the edge compute 
 
 #### Device Fleet Manager
 
-Device Fleet Manager (DFM) represents a software offering that enables End Users to onboard, delete, and maintain [Edge Compute Devices](#edge-compute-device) within the ecosystem. This software is utilized in conjunction with the [Workload Fleet Manager](#workload-fleet-manager) software to provide users with the features required to manage their [Edge Device](#edge-compute-device) along with [Workloads](#workload) running on them.  
+Device Fleet Manager (DFM) represents a software offering that enables End Users to onboard, delete, and maintain [Edge Compute Devices](#edge-compute-device) within the ecosystem. This software is utilized in conjunction with the [Workload Fleet Manager](#workload-fleet-manager) software to provide users with the features required to manage their [Edge Device](#edge-compute-device) along with [Workloads](#workload) running on them.
 
-> Note: The Device Fleet Manager is a future component of the Margo specification. This section will be expanded as the community defines device management functionality. 
-
+> Note: The Device Fleet Manager is a future component of the Margo specification. This section will be expanded as the community defines device management functionality.
 
 #### Application Registry
 
@@ -98,11 +96,9 @@ An [Application Registry](../concepts/applications/application-registry.md) host
 It is used by application developers to make their applications available.
 The [API of the Application Registry](../specification/applications/application-registry.md) is compliant with the [OCI Registry API (v1.1.0)](https://github.com/opencontainers/distribution-spec/blob/v1.1.0/spec.md).
 
-
 #### Application Catalog
 
 An Application Catalog is a visual representation of preselected, install-ready applications, the user of the [WFM](#workload-fleet-manager) can deploy to its managed [Compute Targets](#compute-target). Application Catalogs and how they function within the WFM are out of scope for Margo.
-
 
 #### Component Registry
 
@@ -111,7 +107,8 @@ When an application gets deployed through a [Workload Fleet Manager](#workload-f
 The Component Registry can be implemented, e.g., as an OCI Registry.
 
 #### Container Image Registry
-A Container Image Registry hosts container images. [Components](#component) which are provided  as Helm Charts or Compose Archives link to such container images.
+
+A Container Image Registry hosts container images. [Components](#component) which are provided as Helm Charts or Compose Archives link to such container images.
 
 ## Identity Terms
 

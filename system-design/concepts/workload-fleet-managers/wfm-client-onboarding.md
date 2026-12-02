@@ -6,15 +6,15 @@ Onboarding covers three core functions:
 
 - establishing mutual trust between the device's client and the WFM;
 - giving the WFM Client a verifiable identity the WFM recognizes; and
-- reporting the capabilities of the Compute Target it manages so the WFM can make workload placement decisions.
+- reporting device profile so the WFM can make workload placement decisions.
 
 ## Identity and trust
 
 Identity for the device's client comes from the [Margo Identity and Authorization Framework (MIAF)](../../specification/identity/identity-framework.md). Rather than a trust anchor and an identifier that live only at one WFM, MIAF issues identities at the level of a [Trust Domain](../../personas-and-definitions/technical-lexicon.md#trust-domain), where they are recognized across vendors.
 
-Each WFM Client holds an [X.509-SVID](../../personas-and-definitions/technical-lexicon.md#svid) naming the client within the Trust Domain, under the WFM that issues it. The WFM holds its own SVID naming the WFM. An operator provisions both before the client first connects, following the [WFM Identity Profile](../../specification/identity/wfm-identity-profile.md). There is no in-band request in which a device submits a certificate and receives an assigned identifier; the identity is established out of band, through the operator's provisioning channel.
+Each WFM Client holds an [X.509-SVID](../../personas-and-definitions/technical-lexicon.md#svid) naming the client within the Trust Domain, under the WFM that issues it. The WFM holds its own SVID naming the WFM. An operator provisions both before the client first connects, following the [WFM Identity Profile](../../specification/identity/wfm-identity-profile.md). The operator can install a key pair it generated, or the client can generate its own key pair and export a certificate signing request (see [acquisition modes](../../specification/identity/credential-provisioning.md#acquisition-modes)). In both cases, the operator assigns the identity, and the SVID reaches the client out of band through the operator's provisioning channel.
 
-This identity is separate from the [Target Name](../../personas-and-definitions/technical-lexicon.md#target-name) reported with capabilities. The Target Name is a human assigned label that helps operators recognize and select a Compute Target, while the SVID is what the WFM authenticates and authorizes. Renaming a Compute Target therefore has no effect on trust.
+This identity is separate from the [Target Name](../../personas-and-definitions/technical-lexicon.md#target-name) reported in its profile. The Target Name is a human assigned label that helps operators recognize and select a Compute Target, while the SVID is what the WFM authenticates and authorizes. Renaming a Compute Target therefore has no effect on trust.
 
 ## Establishing trust
 
@@ -31,9 +31,9 @@ Belonging to the namespace is not the same as permission to use the API. A valid
 
 mTLS is used deliberately here: it authenticates both parties at the transport layer and removes the need for the WFM Client to sign each request at the application layer. In topologies where a TLS-offloading reverse proxy terminates the connection, the proxy validates the client's SVID and forwards the authenticated identity to the WFM backend over an operator-trusted boundary.
 
-## Capability reporting
+## Profile reporting
 
-Once trust is established, the device's client reports the capabilities of its Compute Target to the WFM using the [Device Capabilities API](../../specification/margo-management-interface/device-capabilities.md). This is the first exchange after the client connects, and it gives the WFM the information it needs to pair workloads with compatible Compute Targets.
+Once trust is established, the device's client reports its profile to the WFM using the [Profile API](../../specification/margo-management-interface/profiles.md). This is the first exchange after the client connects, and it gives the WFM the information it needs to pair workloads with compatible devices.
 
 ## The flow, end to end
 
@@ -62,7 +62,7 @@ sequenceDiagram
     WFM->>WFM: Validate client SVID, check namespace and policy
 
     Note over Client,WFM: Management Interface exchanges
-    Client->>WFM: Report Compute Target capabilities
+    Client->>WFM: Report device profile
     Client->>WFM: Poll desired state, report deployment status
 ```
 
@@ -72,7 +72,8 @@ Please follow the subsequent links to view more technical information on the con
 
 - [Margo Identity and Authorization Framework](../../specification/identity/identity-framework.md)
 - [WFM Identity Profile](../../specification/identity/wfm-identity-profile.md)
+- [Credential Provisioning and Acquisition](../../specification/identity/credential-provisioning.md)
 - [Trust Bundle and Discovery Endpoints](../../specification/identity/trust-bundle-and-discovery.md)
 - [Identity Lifecycle and Operator Playbooks](../../specification/identity/identity-lifecycle.md)
 - [API Requirements and Security](../../specification/margo-management-interface/api-requirements-and-security.md)
-- [Device Capabilities API](../../specification/margo-management-interface/device-capabilities.md)
+- [Profile API](../../specification/margo-management-interface/profile.md)

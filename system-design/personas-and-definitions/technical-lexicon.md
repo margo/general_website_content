@@ -18,8 +18,6 @@ Interoperability is an overloaded term that has different meanings depending on 
 
 Orchestration is an overloaded term that has different meanings depending on the context. For Margo, orchestration is the deployment of [Workloads](#workload) to Margo-compliant [Workload Targets](#workload-target). A [Workload Fleet Manager](#workload-fleet-manager) describes what should run as a deployment specification, and the [Provider services](#provider-model) running on the Workload Target apply that specification to the local container orchestration platform.
 
-Margo depends on container orchestration platforms such as Kubernetes, Docker and Podman already existing on the Workload Target and is not an attempt to duplicate what these platforms provide.
-
 #### Fleet Management
 
 Fleet Management represents a concept or pattern that enables users to manage one to many set of [workloads](#workload) the customer owns. Many strategies exist within fleet management such as canary deployments, rolling deployments, and many others. Below are two fleet management concepts that have been adopted by Margo.
@@ -30,11 +28,7 @@ The state seeking methodology, adopted via Margo, is enabled first by the [Workl
 
 ##### Provider Model
 
-The provider model within Margo describes a service, running alongside the [Workload Fleet Management Client](#workload-fleet-management-client) on the [Workload Target](#workload-target), that takes the deployment specifications from the desired state and applies them to the local container orchestration platform. Each deployment type has its own provider, which is how Margo supports more than one packaging format without the [Workload Fleet Manager](#workload-fleet-manager) needing to understand each one.
-Current providers supported:
-
-- Helm Client
-- Compose Client
+The provider model within Margo describes a service, running alongside the [Workload Fleet Management Client](#workload-fleet-management-client) on the [Workload Target](#workload-target), that takes the deployment specifications from the desired state and applies them to the local container orchestration platform. Each deployment type has its own provider, which is how Margo supports multiple [deployment technology](../deployment-technology-specifications/registry.md) formats without the [Workload Fleet Manager](#workload-fleet-manager) needing to understand each one.
 
 ## Technical Terms
 
@@ -48,15 +42,7 @@ An Application Package is used to distribute an [application](#application). The
 
 #### Component
 
-A Component is a piece of software tailored to be deployed within a customer's environment on a [Workload Target](#workload-target).
-Currently Margo-supported components are:
-
-- Helm Chart
-- [Compose Archive](#compose-archive)
-
-#### Compose Archive
-
-A Compose Archive is a tarball file containing the Compose file, `compose.yaml`, which is formatted according the [Compose specification](https://www.compose-spec.io/), and any additional artifacts referenced by the Compose file (e.g., configuration files, environment variable files, etc.).
+A Component is a piece of software tailored to be deployed within a customer's environment on a [Workload Target](#workload-target). See the [Registry](../deployment-technology-specifications/registry.md) for the list of deployment technologies supported by the Margo community.
 
 #### Workload
 
@@ -102,13 +88,13 @@ An Application Catalog is a visual representation of preselected, install-ready 
 
 #### Component Registry
 
-A Component Registry holds [Components](#component) (e.g., Helm Charts and Compose Archives) for [Application Packages](#application-package).
+A Component Registry holds [Components](#component) for [Application Packages](#application-package).
 When an application gets deployed through a [Workload Fleet Manager](#workload-fleet-manager), the components (linked within an [Application Description](../specification/applications/application-description.md)) are requested from the Component Registry and then deployed as [workloads](#workload). Components link to containers that are typically provided through [Container Registries](#container-image-registry).
 The Component Registry can be implemented, e.g., as an OCI Registry.
 
 #### Container Image Registry
 
-A Container Image Registry hosts container images. [Components](#component) which are provided as Helm Charts or Compose Archives link to such container images.
+A Container Image Registry hosts container images. [Components](#component) which are provided based on the applicable deployment technology specification the workload targets.
 
 ## Identity Terms
 

@@ -3,7 +3,7 @@
 The Margo specification differentiates 3 kinds of registries: _Application Registries_, _Component Registries_, and _Container Image Registries_.
 
 1. An **Application Registry** hosts Application Packages that define through their [Application Description](../../specification/applications/application-description.md) the application as one or multiple [Components](../../personas-and-definitions/technical-lexicon.md#component).
-2. A **Component Registry** hosts the [Components](../../personas-and-definitions/technical-lexicon.md#component) (which are deployable as _workloads_) and are provided as **Helm Charts** or **Compose Archives**.
+2. A **Component Registry** hosts the [Components](../../personas-and-definitions/technical-lexicon.md#component) (which are deployable as _workloads_) and are provided based on the applicable [deployment technology](../../deployment-technology-specifications/registry.md) specification.
 3. A **Container Image Registry** hosts container images referenced by those Components.
 
 Out of these 3 registries, **only the Application Registry interface is in scope** of the Margo specification and its API definition can be found [here](../../specification/applications/application-registry.md).

@@ -6,15 +6,15 @@ Margo Workload Targets are defined by the characteristics they provide to the Ma
 
 ## Supported Deployment Technologies
 
-This describes the type of workload manifests the Workload Target can interpret and apply to its local workload runtime. Common examples are Helm and Compose manifests.
+This describes the type of workload manifests the Workload Target can interpret and apply to its local workload runtime. See the deployment technology [Registry](../../deployment-technology-specifications/registry.md) for a listing of the supported Margo community deployment technologies.
 
 ## Supported Runtimes
 
-This describes the workload runtime available on the Workload Target to execute deployed workloads. Margo currently supports the OCI runtime. Additional runtimes may be added in the future. A Workload Target may report more than one runtime.
+This describes the workload runtime available on the Workload Target to execute deployed workloads. See the applicable deployment technology specification for details on the supported runtimes for each deployment technology.
 
 ## Compute Resources
 
-To ensure a Workload Target can host the workloads assigned to it, it reports the compute resources it makes available to Margo, including CPU, memory, and storage, along with peripherals and network interfaces. These resources are reported during the final stage of onboarding and updated whenever a change occurs, so the fleet manager can always match workload requirements against real, available capacity.
+To ensure a Workload Target can host the workloads assigned to it, it reports the compute resources it makes available to Margo. These resources are reported during the final stage of onboarding and updated whenever a change occurs, so the fleet manager can always match workload requirements against real, available capacity. See the applicable deployment technology specification for details on the deployment technology's reported characteristics.
 
 ## Gateway Services
 

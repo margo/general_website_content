@@ -32,7 +32,7 @@ There are several reasons why OpenTelemetry was chosen:
 - OpenTelemetry is widely adopted
 - OpenTelemetry has a large, and active, open source community
 - OpenTelemetry provides [SDKs](https://opentelemetry.io/docs/languages/) for many popular languages if people wish to use them
-- The OpenTelemetry community project has reusable components such as telemetry [receivers](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver) for Kubernetes, Docker and the host system making integration easier.
+- The OpenTelemetry community project has reusable components such as telemetry [receivers](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver) supported prominent OCI runtimes and the host system making integration easier.
 - OpenTelemetry is vendor agnostic.
 
 > **Decision Needed:** Need to determine which version(s) of the specification are supported

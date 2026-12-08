@@ -1,4 +1,4 @@
-# Workload Target
+# Workload Targets
 
 A Workload Target is the compute Margo workloads are deployed to and run on. It is provided by compute hardware present in the customer's environment, which is what lets workloads run locally within the industrial environment, close to the devices, databases, and other critical control system entities they interact with. Running compute at the edge keeps latency low, keeps operations resilient when connectivity is intermittent, and keeps sensitive data on-site.
 

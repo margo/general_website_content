@@ -12,7 +12,7 @@ Onboarding covers three core functions:
 
 Identity for the device's client comes from the [Margo Identity and Authorization Framework (MIAF)](../../specification/identity/identity-framework.md). Rather than a trust anchor and an identifier that live only at one WFM, MIAF issues identities at the level of a [Trust Domain](../../personas-and-definitions/technical-lexicon.md#trust-domain), where they are recognized across vendors.
 
-Each WFM Client holds an [X.509-SVID](../../personas-and-definitions/technical-lexicon.md#svid) naming the client within the Trust Domain, under the WFM that issues it. The WFM holds its own SVID naming the WFM. An operator provisions both before the client first connects, following the [WFM Identity Profile](../../specification/identity/wfm-identity-profile.md). The operator can install a key pair it generated, or the client can generate its own key pair and export a certificate signing request (see [acquisition modes](../../specification/identity/credential-provisioning.md#acquisition-modes)). In both cases, the operator assigns the identity, and the SVID reaches the client out of band through the operator's provisioning channel.
+Each WFM Client holds an [X.509-SVID](../../personas-and-definitions/technical-lexicon.md#svid) naming the client within the Trust Domain, under the WFM that issues it. The WFM holds its own SVID naming the WFM. The operator assigns both identities, following the [WFM Identity Profile](../../specification/identity/wfm-identity-profile.md). In the usual case, the client generates its own key pair and enrolls itself: the operator hands it a short-lived [Enrollment Token](../../personas-and-definitions/technical-lexicon.md#enrollment-token) that stands for its identity, and the client exchanges the token for its SVID at the Margo Identity Service over EST, a standard certificate enrollment protocol (see [Enrollment and Renewal](../../specification/identity/enrollment-and-renewal.md)). From then on, the client renews its SVID on its own, well before it expires. The WFM enrolls and renews its own SVID the same way. A client that cannot generate keys safely instead receives a key pair and an SVID that the operator installs through its provisioning channel (see [acquisition modes](../../specification/identity/credential-provisioning.md#acquisition-modes)).
 
 ## Establishing trust
 
@@ -25,7 +25,7 @@ When the client connects to the WFM:
 - it validates the WFM's SVID against the Trust Bundle and confirms the WFM is the one named in its own SVID, so it does not connect to the wrong WFM; and
 - the WFM validates the client's SVID against the Trust Bundle and confirms the client belongs to its own namespace.
 
-Belonging to the namespace is not the same as permission to use the API. A valid SVID tells the WFM the client was issued for it, but the WFM serves a client only once its operator has added that client to an **accepted-client policy**. This policy is where the operator decides which clients a WFM manages, and removing a client from it is how the operator later ends the relationship.
+Belonging to the namespace is not the same as permission to use the API. A valid SVID tells the WFM the client was issued for it, but the WFM serves a client only once its operator has added that client to an **accepted-client policy**. This policy is where the operator decides which clients a WFM manages, and removing a client from it is how the operator later ends the relationship. Where the Trust Domain publishes revocation lists, the operator can also revoke the SVID of a client, or of the WFM, so that its peers reject it (see [Revocation Status](../../specification/identity/revocation-status.md)).
 
 mTLS is used deliberately here: it authenticates both parties at the transport layer and removes the need for the WFM Client to sign each request at the application layer. In topologies where a TLS-offloading reverse proxy terminates the connection, the proxy validates the client's SVID and forwards the authenticated identity to the WFM backend over an operator-trusted boundary.
 
@@ -43,15 +43,23 @@ sequenceDiagram
     participant MIS as Margo Identity Service
     participant WFM
 
+    Note over Operator,WFM: Precondition: the WFM holds its own SVID, enrolled and renewed like any principal
+
     Note over Operator,WFM: Provisioning (out of band)
-    Operator->>Client: Install SVID, initial trust anchors,<br/>and endpoint URL
-    Operator->>WFM: Install WFM SVID,<br/>add client to accepted-client policy
+    Operator->>MIS: Register Enrollment Token<br/>for the client's identity
+    Operator->>Client: Deliver Enrollment Token, initial trust anchors,<br/>discovery and WFM endpoint URLs
+    Operator->>WFM: Add client to accepted-client policy
 
     Note over Client,MIS: Trust material retrieval
     Client->>MIS: GET discovery document (optional)
-    MIS-->>Client: Trust Domain + Trust Bundle URI
+    MIS-->>Client: Trust Bundle URI, enrollment endpoint, CRL URLs
     Client->>MIS: GET Trust Bundle
     MIS-->>Client: Trust anchors for the Trust Domain
+
+    Note over Client,MIS: Enrollment (EST)
+    Client->>Client: Generate key pair
+    Client->>MIS: Enroll with certificate signing request and token
+    MIS-->>Client: SVID naming the client
 
     Note over Client,WFM: Mutual authentication (mTLS)
     Client->>WFM: Connect, presenting client SVID
@@ -62,6 +70,8 @@ sequenceDiagram
     Note over Client,WFM: Management Interface exchanges
     Client->>WFM: Report device profile
     Client->>WFM: Poll desired state, report deployment status
+
+    Note over Client,MIS: Before expiry: the client renews its SVID over mTLS
 ```
 
 ## Relevant Links
@@ -71,6 +81,8 @@ Please follow the subsequent links to view more technical information on the con
 - [Margo Identity and Authorization Framework](../../specification/identity/identity-framework.md)
 - [WFM Identity Profile](../../specification/identity/wfm-identity-profile.md)
 - [Credential Provisioning and Acquisition](../../specification/identity/credential-provisioning.md)
+- [Enrollment and Renewal](../../specification/identity/enrollment-and-renewal.md)
+- [Revocation Status](../../specification/identity/revocation-status.md)
 - [Trust Bundle and Discovery Endpoints](../../specification/identity/trust-bundle-and-discovery.md)
 - [Identity Lifecycle and Operator Playbooks](../../specification/identity/identity-lifecycle.md)
 - [API Requirements and Security](../../specification/margo-management-interface/api-requirements-and-security.md)

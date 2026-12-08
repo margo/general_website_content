@@ -28,7 +28,7 @@ flowchart LR
  Server["`**Margo Server Component**
  (e.g., WFM, DFM, Observability Platform, Component Registry)`"]
  MIS["`**Margo Identity Service (MIS)**
- Issues SVIDs, publishes Trust Bundle & discovery`"]
+ Issues and renews SVIDs, publishes Trust Bundle, discovery & CRLs`"]
  TD["`**Trust Domain**
  Defines trust anchors, policies, and namespace`"]
  X509["`**X.509-SVID**
@@ -51,6 +51,12 @@ flowchart LR
  class TD,TB trust;
 ```
 
+## Keeping identities current
+
+An identity is not set up once and then forgotten. In the usual case, a component generates its own key pair and enrolls with the MIS over EST, a standard certificate enrollment protocol, using a short-lived [Enrollment Token](../../personas-and-definitions/technical-lexicon.md#enrollment-token) from its operator. From then on, it renews its SVID on its own, well before the SVID expires, so short lifetimes cost the operator no extra work.
+
+When an identity has to end early, for example because a device was stolen, the operator can revoke it at the MIS, where the Trust Domain offers this. The MIS then publishes the revocation in a certificate revocation list (CRL), and verifiers pick it up in the background. This matters most for devices that are often offline: their SVIDs have to live longer, so waiting for expiry would leave a compromised identity usable for too long.
+
 ## Fitting the MIS to a deployment
 
 Because the MIS is a role rather than a product, an operator can fulfil it in whatever way suits their environment: as a self-signed root CA, as an intermediate CA under an enterprise PKI, or with a SPIFFE-conformant identity service such as SPIRE. The [deployment patterns](../../specification/identity/identity-framework.md#deployment-patterns-informative) in the framework describe these options and where each fits.
@@ -66,3 +72,4 @@ The same foundation also reaches new kinds of participant. Giving a workload a v
 - The normative rules are in the [Margo Identity and Authorization Framework](../../specification/identity/identity-framework.md).
 - How WFMs and device clients are named and recognized is in the [WFM Identity Profile](../../specification/identity/wfm-identity-profile.md).
 - How a device client establishes trust in practice is described in [WFM Client Onboarding](../workload-fleet-managers/wfm-client-onboarding.md).
+- How components enroll and renew their SVIDs is in [Enrollment and Renewal](../../specification/identity/enrollment-and-renewal.md), and how verifiers learn of a revocation is in [Revocation Status](../../specification/identity/revocation-status.md).

@@ -46,7 +46,7 @@ Characteristics are not versioned by adding a version field to each instance. A 
 - add an enum option; or
 - make an optional property required
 
-These additive changes allow existing application description [match expressions](../specification/applications/application-description#characteristics-attributes) to continue working because what was being matched has not changed.
+These additive changes allow existing application description [match expressions](../specification/applications/application-description#matchexpression-attributes) to continue working because what was being matched has not changed.
 
 The characteristic owner MUST assign a new key for any destructive type change. The following are considered destructive changes:
 

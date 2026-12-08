@@ -1,6 +1,6 @@
 # Workload Target Profiles
 
-The purpose of Workload Target profile reporting is to ensure the Workload Fleet Management (WFM) solution has the information required to [match workloads](../../specification/applications/application-description#characteristics-attributes) with compatible Workload Targets. WFM implementations are not required to understand each characteristic's schemas and instead only use the information for matching. This allows the independent deployment technology specifications to be added or evolve without requiring updates to the WFM implementation.
+The purpose of Workload Target profile reporting is to ensure the Workload Fleet Management (WFM) solution has the information required to [match workloads](../../specification/applications/application-description#matchexpression-attributes) with compatible Workload Targets. WFM implementations are not required to understand each characteristic's schemas and instead only use the information for matching. This allows the independent deployment technology specifications to be added or evolve without requiring updates to the WFM implementation.
 
 The Workload Target's profile is reported to the WFM web service using the [Profile API](../../specification/margo-management-interface/profiles.md).
 

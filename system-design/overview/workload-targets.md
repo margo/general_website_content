@@ -22,17 +22,17 @@ The Margo specification provides [compute suppliers](../personas-and-definitions
 - Suppliers keep freedom of choice over the components they implement, such as supported manifests, container orchestration platforms, and workload runtimes.
 - Existing hardware that cannot host a management client can still take part in the ecosystem through a gateway service, which avoids redesigning a product line to make it Margo compliant.
 
-## Margo device layers
+## Workload Target layers
 
-Margo devices consist of three major layers: Margo interface layer, platform layer, and traditional device layer. Although Margo requires compliance towards its requirements, such as hosting the Margo management interface client, the compute supplier has freedom to implement as they see fit.
+A Margo Workload Target consists of three major layers: the Margo interface layer, the platform layer, and the device layer that provides the underlying hardware. Although Margo requires compliance towards its requirements, such as hosting the Margo management interface client, the compute supplier has freedom to implement as they see fit.
 
-Below is a diagram that depicts the device layers along with some examples:
+Below is a diagram that depicts the Workload Target layers along with some examples:
 
-![Device Layer Drawing)](../figures/device-layers.drawio.svg)
+![Workload Target Layers Drawing](../figures/device-layers.drawio.svg)
 
 ## Relevant Links
 
-Please follow the subsequent links to view more technical information regarding Workload Targets and Margo compliant devices:
+Please follow the subsequent links to view more technical information regarding Workload Targets:
 
 - [Workload Target Concepts](../concepts/workload-targets/workload-targets.md)
 - [Gateway Services](../concepts/gateways/gateways.md)

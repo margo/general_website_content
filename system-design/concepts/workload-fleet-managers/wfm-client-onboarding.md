@@ -1,12 +1,12 @@
 # WFM Client Onboarding
 
-To enable workload management, a WFM Client establishes trust and a managing relationship with the End User's selected Workload Fleet Manager. This supports late binding, a critical Margo non-functional requirement that lets a device bind to any Margo-compatible Workload Fleet Manager.
+To enable workload management, a WFM Client establishes trust and a managing relationship with the End User's selected Workload Fleet Manager. This supports late binding, a critical Margo non-functional requirement that lets a WFM Client bind to any Margo-compatible Workload Fleet Manager.
 
 Onboarding covers three core functions:
 
 - establishing mutual trust between the WFM Client and the WFM;
 - giving the WFM Client a verifiable identity the WFM recognizes; and
-- reporting device profile so the WFM can make workload placement decisions.
+- reporting Workload Target profiles so the WFM can make workload placement decisions.
 
 ## Identity and trust
 
@@ -62,7 +62,7 @@ sequenceDiagram
     WFM->>WFM: Validate client SVID, check namespace and policy
 
     Note over Client,WFM: Management Interface exchanges
-    Client->>WFM: Report device profile
+    Client->>WFM: Report Workload Target profiles
     Client->>WFM: Poll desired state, report deployment status
 ```
 

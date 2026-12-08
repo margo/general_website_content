@@ -31,7 +31,7 @@ Each deployment technology specification is responsible for defining the applica
 
 ### Characteristic definitions and evolution
 
-Each characteristic MUST publish a human-readable definition and MAY publish a JSON Schema. The characteristic definition MUST be published, or referenced, as part of the applicable deployment technology specification. The schema is informative to a workload fleet manager, but is normative for device suppliers claiming conformance to the characteristic if a schema is provided.
+Each characteristic MUST publish a human-readable definition and MAY publish a JSON Schema. The characteristic definition MUST be published, or referenced, as part of the applicable deployment technology specification. The schema is informative to a workload fleet manager, but is normative for compute suppliers claiming conformance to the characteristic if a schema is provided.
 
 Characteristic keys MUST be globally unique and follow the naming guidelines:
 
@@ -59,7 +59,7 @@ These types of changes could potentially break existing application definition m
 
 In order to reduce compatibility concerns, modifying a characteristic in such a way as to require a new unique key is NOT RECOMMENDED and should only be done when there are no other options available.
 
-Characteristics SHOULD strive to keep the required properties to an absolute minimum to prevent application suppliers from having to define a lot of matching expressions that are unnecessary for all conditions.
+Characteristics SHOULD strive to keep the required properties to an absolute minimum to prevent workload suppliers from having to define a lot of matching expressions that are unnecessary for all conditions.
 
 The workload fleet manager MUST NOT be required to do any conversions between what is in the Application Description and Profile. For example, where units are important to the property, each characteristic MUST define a single unit the value is expected to be in, so no unit conversion logic is required.
 
@@ -69,6 +69,6 @@ Each deployment characteristic (e.g., `margo.org/deployment/helm`) describes wha
 
 ## Vendor-Specific Deployment Technology Specifications
 
-Vendors requiring support for deployment technologies not defined by the Margo community can create their own deployment technology specification to facilitate collaboration between application and device suppliers. The use of custom deployment technologies adds functionality not part of the Margo specification. Since the Margo community does not maintain a listing of these vendor-specific deployment specifications, it is expected that suppliers collaborate in order to know what is available.
+Vendors requiring support for deployment technologies not defined by the Margo community can create their own deployment technology specification to facilitate collaboration between workload and compute suppliers. The use of custom deployment technologies adds functionality not part of the Margo specification. Since the Margo community does not maintain a listing of these vendor-specific deployment specifications, it is expected that suppliers collaborate in order to know what is available.
 
 Vendors implementing their own deployment technology specification SHOULD follow the requirements in this document.

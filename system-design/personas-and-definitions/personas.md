@@ -52,7 +52,7 @@ Suppliers provides hardware or software that's evaluated and deployed by the end
 
 #### Workload Supplier
 
-Provides an application that performs some desired function, such as computer vision, software-defined control, etc, which is deployed to device via a Workload Fleet Manager
+Provides an application that performs some desired function, such as computer vision, software-defined control, etc, which is deployed to a Workload Target via a Workload Fleet Manager
 
 #### Fleet Management Supplier
 

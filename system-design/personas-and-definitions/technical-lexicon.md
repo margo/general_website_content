@@ -74,7 +74,7 @@ A Workload Target ID (`workloadTargetId`) identifies a [Workload Target](#worklo
 
 #### Edge Compute Device
 
-Edge Compute Devices are represented by compute hardware that runs within the customer's environment to enable the system with Margo Compliant [Workloads](#workload). Edge Compute Devices host the Margo compliant management agents, container orchestration platform, and device operating systems. Margo Edge Compute Devices are defined by the characteristics they provide within the Margo Architecture.
+Edge Compute Devices are represented by compute hardware that runs within the customer's environment to enable the system with Margo Compliant [Workloads](#workload). Edge Compute Devices host the Margo compliant management clients, container orchestration platform, and device operating systems. An Edge Compute Device presents one or more [Workload Targets](#workload-target), and it is the Workload Target, not the device, that reports the characteristics Margo uses for workload placement.
 
 #### Workload Fleet Manager
 
@@ -86,7 +86,7 @@ The Workload Fleet Management client is a service that runs on the edge compute 
 
 #### Device Fleet Manager
 
-Device Fleet Manager (DFM) represents a software offering that enables End Users to onboard, delete, and maintain [Edge Compute Devices](#edge-compute-device) within the ecosystem. This software is utilized in conjunction with the [Workload Fleet Manager](#workload-fleet-manager) software to provide users with the features required to manage their [Edge Device](#edge-compute-device) along with [Workloads](#workload) running on them.
+Device Fleet Manager (DFM) represents a software offering that enables End Users to onboard, delete, and maintain [Edge Compute Devices](#edge-compute-device) within the ecosystem. This software is utilized in conjunction with the [Workload Fleet Manager](#workload-fleet-manager) software to provide users with the features required to manage their [Edge Compute Devices](#edge-compute-device) along with [Workloads](#workload) running on them.
 
 > Note: The Device Fleet Manager is a future component of the Margo specification. This section will be expanded as the community defines device management functionality.
 

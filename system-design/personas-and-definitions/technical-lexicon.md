@@ -121,11 +121,19 @@ The set of X.509 trust anchors a [Trust Domain](#trust-domain) publishes so that
 
 #### Margo Identity Service
 
-The identity-authority role within a [Trust Domain](#trust-domain), abbreviated MIS: it issues [SVIDs](#svid) and publishes the [Trust Bundle](#trust-bundle) and discovery document, and is defined by these responsibilities rather than by a specific product. Defined in the [MIAF terminology](../specification/identity/identity-framework.md#terminology).
+The identity-authority role within a [Trust Domain](#trust-domain), abbreviated MIS: it issues and renews [SVIDs](#svid), publishes the [Trust Bundle](#trust-bundle) and discovery document, can publish revocation lists, and is defined by these responsibilities rather than by a specific product. Defined in the [MIAF terminology](../specification/identity/identity-framework.md#terminology).
 
 #### Principal
 
 A non-human Margo component that holds, or is being provisioned with, an identity in a [Trust Domain](#trust-domain); an [Edge Compute Device](#edge-compute-device) participates through the WFM Client it hosts. Defined in the [MIAF terminology](../specification/identity/identity-framework.md#terminology).
+
+#### Enrollment Authorization
+
+The input that permits the [Margo Identity Service](#margo-identity-service) to issue an [SVID](#svid) for exactly one identity. It is usually an [Enrollment Token](#enrollment-token). Defined in the [MIAF terminology](../specification/identity/identity-framework.md#terminology).
+
+#### Enrollment Token
+
+A short-lived token that an operator issues for one identity and hands to a [Principal](#principal), which exchanges it for an [SVID](#svid). Defined in the [MIAF terminology](../specification/identity/identity-framework.md#terminology).
 
 #### WFM Identity
 

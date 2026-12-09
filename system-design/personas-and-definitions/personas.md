@@ -52,15 +52,15 @@ Suppliers provides hardware or software that's evaluated and deployed by the end
 
 #### Workload Supplier
 
-Provides an application that performs some desired function, such as computer vision, software-defined control, etc, which is deployed to device via a Workload Fleet Manager
+Provides an application that performs some desired function, such as computer vision, software-defined control, etc, which is deployed to a Workload Target via a Workload Fleet Manager
 
 #### Fleet Management Supplier
 
 Provides a software package that enables End Users to manage their workloads and/or devices the workloads run on via Fleet management patterns.
 
-#### Device Supplier
+#### Compute Supplier
 
-Provides hardware resources, such as CPU and memory, along with lifecycle support, such as firmware and BIOS updates
+Provides the compute hardware that delivers a Workload Target, such as CPU and memory, along with lifecycle support, such as firmware and BIOS updates. This may be a single device, a multi-node cluster, or hardware reached through a gateway service
 
 #### Platform Supplier
 

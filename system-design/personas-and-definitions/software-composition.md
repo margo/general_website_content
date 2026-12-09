@@ -3,12 +3,12 @@
 [Applications][application] can be found in completely different stages:
 
 1. "Application Packaging": application has been prepared and made ready for deployment.
-2. "Application Deployment" (AKA Runtime): application has been made available and accessible on the device.
+2. "Application Deployment" (AKA Runtime): application has been made available and accessible on the Workload Target.
 
 Distinguishing which stage terminology refers to is important to understand the scope of following definitions.
 
 ℹ️ _Note_: Logically there is another intermediate stage: "Application Staging".
-This is the stage in which the application is set up, configured, and made available for use to the device, but has not yet been deployed (started) to be used.
+This is the stage in which the application is set up, configured, and made available for use to the Workload Target, but has not yet been deployed (started) to be used.
 As of now this stage is out of scope in the Margo specification and not being considered, because some of the [providers (like the Helm one)][provider-model] do not provide any mechanisms to manage it.
 
 ## Terminology Scoping
@@ -167,7 +167,7 @@ The application and contained components are typically configurable with the opt
 
 ### 2. Software Deployment
 
-When a device gets the instruction to run an [Application][application] (over a desired-state specified with an [`ApplicationDeployment` object][deployment-definition]), its [Workload Fleet Management Client][wfmc] interacts with the [providers][provider-model].
+When a Workload Target gets the instruction to run an [Application][application] (over a desired-state specified with an [`ApplicationDeployment` object][deployment-definition]), its [Workload Fleet Management Client][wfmc] interacts with the [providers][provider-model].
 That way all [Workloads][workload] needed for an [Application][application] should get started and the desired state should be reached.
 
 ```mermaid
@@ -184,7 +184,7 @@ C4Context
         Rel(appb, cmp, "requires")
     }
 
-    Enterprise_Boundary(dev, "Device") {
+    Enterprise_Boundary(dev, "Workload Target") {
         System(apdd, "ApplicationDeployment", "Application Deployment specification")
         System(wls, "Workload")
         Rel(apdd, wls, "configures")
@@ -212,7 +212,7 @@ C4Component
 
     UpdateLayoutConfig($c4BoundaryInRow="3", $c4ShapeInRow="1")
 
-    System_Boundary(dev1, "Device 1") {
+    System_Boundary(dev1, "Workload Target 1") {
         System_Boundary(woa1, "Workload Fleet Management Client") {
             Component(atb1, "Application Deployment 1", "ApplicationDeployment", "YAML document")
         }
@@ -247,7 +247,7 @@ C4Component
 
     UpdateLayoutConfig($c4BoundaryInRow="3", $c4ShapeInRow="1")
 
-    System_Boundary(dev1, "Device 1") {
+    System_Boundary(dev1, "Workload Target 1") {
         System_Boundary(woa1, "Workload Fleet Management Client") {
             Component(atb1, "Application Deployment 1", "ApplicationDeployment", "YAML document")
         }

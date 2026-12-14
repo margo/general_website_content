@@ -1,18 +1,20 @@
 # WFM Client Onboarding
 
-To enable workload management, a device's client establishes trust and a managing relationship with the End User's selected Workload Fleet Manager. This supports late binding, a critical Margo non-functional requirement that lets a device bind to any Margo-compatible Workload Fleet Manager.
+To enable workload management, a WFM Client establishes trust and a managing relationship with the End User's selected Workload Fleet Manager. This supports late binding, a critical Margo non-functional requirement that lets a WFM Client bind to any Margo-compatible Workload Fleet Manager.
 
 Onboarding covers three core functions:
 
-- establishing mutual trust between the device's client and the WFM;
+- establishing mutual trust between the WFM Client and the WFM;
 - giving the WFM Client a verifiable identity the WFM recognizes; and
-- reporting device profile so the WFM can make workload placement decisions.
+- reporting Workload Target profiles so the WFM can make workload placement decisions.
 
 ## Identity and trust
 
-Identity for the device's client comes from the [Margo Identity and Authorization Framework (MIAF)](../../specification/identity/identity-framework.md). Rather than a trust anchor and an identifier that live only at one WFM, MIAF issues identities at the level of a [Trust Domain](../../personas-and-definitions/technical-lexicon.md#trust-domain), where they are recognized across vendors.
+Identity for the WFM Client comes from the [Margo Identity and Authorization Framework (MIAF)](../../specification/identity/identity-framework.md). Rather than a trust anchor and an identifier that live only at one WFM, MIAF issues identities at the level of a [Trust Domain](../../personas-and-definitions/technical-lexicon.md#trust-domain), where they are recognized across vendors.
 
 Each WFM Client holds an [X.509-SVID](../../personas-and-definitions/technical-lexicon.md#svid) naming the client within the Trust Domain, under the WFM that issues it. The WFM holds its own SVID naming the WFM. An operator provisions both before the client first connects, following the [WFM Identity Profile](../../specification/identity/wfm-identity-profile.md). The operator can install a key pair it generated, or the client can generate its own key pair and export a certificate signing request (see [acquisition modes](../../specification/identity/credential-provisioning.md#acquisition-modes)). In both cases, the operator assigns the identity, and the SVID reaches the client out of band through the operator's provisioning channel.
+
+This identity is separate from the [Workload Target ID](../../personas-and-definitions/technical-lexicon.md#workload-target-id) used to address each Workload Target the client reports. The Workload Target ID tells the WFM where to direct workloads, while the SVID is what the WFM authenticates and authorizes. Changing a Workload Target ID therefore has no effect on trust.
 
 ## Establishing trust
 
@@ -31,7 +33,7 @@ mTLS is used deliberately here: it authenticates both parties at the transport l
 
 ## Profile reporting
 
-Once trust is established, the device's client reports its profile to the WFM using the [Profile API](../../specification/margo-management-interface/profiles.md). This is the first exchange after the client connects, and it gives the WFM the information it needs to pair workloads with compatible devices.
+Once trust is established, the WFM Client reports the profile of each Workload Target it manages to the WFM using the [Profile API](../../specification/margo-management-interface/profiles.md). This is the first exchange after the client connects, and it gives the WFM the information it needs to pair workloads with compatible devices.
 
 ## The flow, end to end
 
@@ -60,7 +62,7 @@ sequenceDiagram
     WFM->>WFM: Validate client SVID, check namespace and policy
 
     Note over Client,WFM: Management Interface exchanges
-    Client->>WFM: Report device profile
+    Client->>WFM: Report Workload Target profiles
     Client->>WFM: Poll desired state, report deployment status
 ```
 
@@ -74,4 +76,4 @@ Please follow the subsequent links to view more technical information on the con
 - [Trust Bundle and Discovery Endpoints](../../specification/identity/trust-bundle-and-discovery.md)
 - [Identity Lifecycle and Operator Playbooks](../../specification/identity/identity-lifecycle.md)
 - [API Requirements and Security](../../specification/margo-management-interface/api-requirements-and-security.md)
-- [Profile API](../../specification/margo-management-interface/profile.md)
+- [Profile API](../../specification/margo-management-interface/profiles.md)

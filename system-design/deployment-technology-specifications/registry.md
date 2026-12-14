@@ -1,6 +1,6 @@
 # Registry
 
-The following deployment technology specifications are maintained by the Margo community and are available to application and device suppliers.
+The following deployment technology specifications are maintained by the Margo community and are available to workload and compute suppliers.
 
 | Key | Status | Description | First Published | Last Updated | Reference |
 |-----|--------|-------------|-----------------|--------------|-----------|

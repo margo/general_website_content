@@ -26,7 +26,7 @@ These categories group common personas together under a shared goal or role. The
 
 These persona definitions represent individual entities with specified use cases and requirements, aligned with the other personas in their category.
 
-### End Users
+### End User Persona Definitions
 
 End users consume products and technologies that adopt the specification to deliver desired business outcomes.
 
@@ -46,21 +46,21 @@ Optional persona, external to the organization of the other end user personas, b
 
 Provides "IT-like" services, such as connectivity, backup and restore, automation, security and auditing, within the End User's OT environment.
 
-### Suppliers
+### Supplier Persona Definitions
 
 Suppliers provides hardware or software that's evaluated and deployed by the end users
 
 #### Workload Supplier
 
-Provides an application that performs some desired function, such as computer vision, software-defined control, etc, which is deployed to device via a Workload Fleet Manager
+Provides an application that performs some desired function, such as computer vision, software-defined control, etc, which is deployed to a Workload Target via a Workload Fleet Manager
 
 #### Fleet Management Supplier
 
 Provides a software package that enables End Users to manage their workloads and/or devices the workloads run on via Fleet management patterns.
 
-#### Device Supplier
+#### Compute Supplier
 
-Provides hardware resources, such as CPU and memory, along with lifecycle support, such as firmware and BIOS updates
+Provides the compute hardware that delivers a Workload Target, such as CPU and memory, along with lifecycle support, such as firmware and BIOS updates. This may be a single device, a multi-node cluster, or hardware reached through a gateway service
 
 #### Platform Supplier
 

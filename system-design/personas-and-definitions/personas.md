@@ -26,7 +26,7 @@ These categories group common personas together under a shared goal or role. The
 
 These persona definitions represent individual entities with specified use cases and requirements, aligned with the other personas in their category.
 
-### End Users
+### End User Persona Definitions
 
 End users consume products and technologies that adopt the specification to deliver desired business outcomes.
 
@@ -46,7 +46,7 @@ Optional persona, external to the organization of the other end user personas, b
 
 Provides "IT-like" services, such as connectivity, backup and restore, automation, security and auditing, within the End User's OT environment.
 
-### Suppliers
+### Supplier Persona Definitions
 
 Suppliers provides hardware or software that's evaluated and deployed by the end users
 

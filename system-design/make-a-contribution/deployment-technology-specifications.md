@@ -6,7 +6,7 @@
 
 In order to decouple support for different deployment technologies (e.g., Helm, Compose, etc.) from Margo's core specification, we have adopted the use of independent deployment technology specifications. These independent deployment technology specifications allow the choice of technologies to evolve without impacting Margo's core specification.
 
-This document provides the requirements and guidelines for people to follow when creating and contributing to deployment technology specifications. These are requirements for the specification authors to follow, not specification implementors.
+This document provides the requirements and guidelines for people to follow when creating and contributing to deployment technology specifications. These are requirements for the specification authors to follow, not specification implementers.
 
 ## Specification Constraints
 
@@ -43,7 +43,7 @@ Characteristic keys MUST be globally unique and follow the naming guidelines:
 Characteristics are not versioned by adding a version field to each instance. A characteristic owner MAY make the following additive changes only under the same key:
 
 - add new properties; or
-- add an enum option; or
+- add an enumeration option; or
 - make an optional property required
 
 These additive changes allow existing application description [match expressions](../specification/applications/application-description#matchexpression-attributes) to continue working because what was being matched has not changed.
@@ -52,7 +52,7 @@ The characteristic owner MUST assign a new key for any destructive type change. 
 
 - removing or renaming a property; or
 - changing a property data type; or
-- removing an enum option; or
+- removing an enumeration option; or
 - making a required property optional.
 
 These types of changes could potentially break existing application definition match expressions, which is why a new key is created so the existing application definitions are not affected.

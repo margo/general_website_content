@@ -28,7 +28,7 @@ The WFM exposes this manifest through the Desired State API.
 
 Each workload is defined by an [ApplicationDeployment](../../specification/margo-management-interface/desired-state.md#applicationdeployment-yaml-definition), which describes:
 
-- The Components that make up the workload, such as Helm charts or Compose-based container bundles
+- The Components that make up the workload's deployable artifacts as defined in each [deployment technology](../../deployment-technology-specifications/registry.md) specification
 - Configuration parameters and deployment profiles that control workload behavior
 - Target information identifying which Workload Targets, or groups of Workload Targets, the deployment applies to
 

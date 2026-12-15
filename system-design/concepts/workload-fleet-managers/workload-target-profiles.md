@@ -12,8 +12,6 @@ The Workload Targets report their profile characteristics via the Profile API wh
 
 The profile characteristics reported are determined by the different deployment technologies the Workload Target supports as defined in each applicable deployment technology specification.
 
-> **Note:** While we are working on splitting out the core specification from the independent deployment technology specifications, common profile characteristics are [indicated here](../..//specification/margo-management-interface/profiles#common-characteristics).
-
 ## Relevant Links
 
 Please follow the subsequent links to view more technical information on profile reporting:
